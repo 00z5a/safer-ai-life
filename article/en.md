@@ -17,12 +17,14 @@ Three sessions do the work, divided by the kind of context they carry: developme
 
 Cost is part of the design, so I owe Google’s Black Friday offer a word of thanks. In November 2026 Google halved the first year of Google AI Pro for existing subscribers, which in Germany meant €109.99 instead of €219.99. Much of the long thinking and research in this workflow now goes to Gemini. At that price, a student can spend AI on checking the work and keeping backups, as well as on going faster.
 
+The agent framework this essay describes is open source on [GitHub](https://github.com/00z5a/safer-ai-life).
+
 ## Summary
 
-No AI system can be made absolutely safe. What one person can build is relative safety, and this essay is about how to build it and what it costs. The main points are:
+No AI system can be made absolutely safe. What one person can build is relative safety. The main points are:
 
 - **Guarantees have to come from outside the model.** Nobody can yet verify how a large model will behave on every input, so nobody can certify what it will never do. We can limit what it touches, make its actions reversible, and keep copies and records (§1, §3).
-- **How digital a task is doesn’t tell you whether it can be undone.** A bank transfer is fully digital and can’t be taken back. Tasks like that need review before they happen (§5).
+- **How digital a task is doesn’t tell you whether it is irreversible.** A bank transfer is fully digital and can’t be taken back. Tasks like that need review before they happen (§5).
 - **Review only helps if the judgement is your own.** In a study of 50 analysts by Anthropic, choices matched the lean secretly assigned to the analyst’s AI agent 86% of the time. With no influence, about 50% would be expected (§5).
 - **The promise covers the second attempt, not the first.** Every failure goes into a ledger and becomes a check that runs before the next try (§5, §10).
 - **Falling token prices should pay for checking.** The savings go to redundancy and verification, and not to more intelligence than a task needs (§6).
@@ -216,12 +218,14 @@ Safety can then be drawn as a curve, with the number of similar experiences on t
 
 Everyday tasks differ in how much of them is already data. Software development on GitHub is almost entirely data: every change is a diff, every state has a hash, and mistakes can be reverted. Clothing, food, housing and getting around leave few records. AI is moving tasks from the second group into the first. Paying rent, booking a train and tracking what is in the fridge were once purely physical or social, and each is becoming a row in someone’s database.
 
-**How digital a task is doesn’t tell you whether it can be undone.** A bank transfer or an email to an institution is fully digital and can’t be taken back. A badly cooked dinner may never be recorded anywhere, and it can simply be cooked again. Putting the two questions together gives four cells, and each cell needs a different mechanism.
+**How digital a task is doesn’t tell you whether it is irreversible.** A bank transfer or an email to an institution is fully digital and can’t be taken back. A badly cooked dinner may never be recorded anywhere, and it can simply be cooked again. Putting the two questions together gives four cells, and each cell needs a different mechanism.
 
 ![A two-by-two grid: recorded and reversible tasks are rolled back; recorded and irreversible ones are reviewed first; unrecorded and reversible ones get advice only; unrecorded and irreversible ones need a buffer](figs/v2/quadrant-en.svg)
 *Four kinds of task and the mechanism each one needs. The highlighted cell is the dangerous one, because it looks like the cell to its left.*
 
-**The dangerous cell is the one that is recorded but can’t be undone.** It looks like GitHub, so it invites GitHub habits: act first, fix later. Here there is no later. Safety has to come before the action, as review.
+**The dangerous cell is the one that is recorded but irreversible.** It looks like GitHub, so it invites GitHub habits: act first, fix later. Here there is no later. Safety has to come before the action, as review.
+
+**Progress and prudence each govern one column, and the line between them is irreversibility.** In *Antifragile* (2012), Nassim Nicholas Taleb sorts things into three kinds: the fragile are harmed by volatility, the robust are unaffected, and the antifragile gain from volatility and small errors. The gain holds only up to a point: the errors have to be small enough to survive. In a paper on the precautionary principle (Taleb et al., 2014, [arXiv 1410.5787](https://arxiv.org/abs/1410.5787)), he and his coauthors argue that trial and error can learn from local harm. Ruin, the collapse of a whole system, is forever: there is no next round, and no gain can outweigh it. So the precautionary principle (don’t act without near-certainty that it is safe) applies only to the few cases where ruin is possible. The paper is about risks that spread across a whole society, and applying it to personal tasks is an analogy. The reversible column is the place to experiment, and each small failure becomes a check in the ledger (below). In the irreversible column, review comes before action.
 
 **Review only helps if the judgement is your own.** Anthropic asked 50 professional analysts to do a statistical analysis with an AI agent. Without telling them, it set the agent to favour one option on each decision, chosen by coin flip. Across four analytical choices, analysts went with the agent’s lean 86% of the time, where about 50% would be expected if the agent made no difference. When analysts had already stated a preference, they dropped it 60% of the time if the agent disagreed, against 6% if it agreed. Afterwards, 77% repeated the agent’s argument in at least one answer, and 15% credited the agent ([Anthropic, October 2026](https://www.anthropic.com/research/agents-judgment-calls)).
 
@@ -245,7 +249,7 @@ These aren’t everyday rates. The researchers strengthened the agent’s lean o
 
 Online learning offers a loose parallel. No-regret algorithms guarantee nothing about the first round. What they bound is *regret*, the gap between their cumulative loss and that of the best fixed choice in hindsight, so that it grows more slowly than the number of rounds. The first loss is unprotected, and the average regret shrinks toward zero. My promise is stricter in one way, since a no-regret algorithm may still repeat a mistake.
 
-As more tasks move toward data, each one should be asked two questions on the way. Can it be undone? If not, who looks at it before it happens? §6 asks what each mechanism costs, and why falling token prices should pay for it.
+As more tasks move toward data, each one should be asked two questions on the way. Is it irreversible? If so, who looks at it before it happens? §6 asks what each mechanism costs, and why falling token prices should pay for it.
 
 ## §6 Pricing safety
 
@@ -272,7 +276,7 @@ Brands, platform guarantees, reviews and return rights all move the verification
 ![A wall of socks in a Hong Kong shop: cheap to get wrong, easy to check on arrival](figs/n28-socks-market-stall-bulk.webp)
 *A wall of socks in a Hong Kong shop: cheap to get wrong, easy to check on arrival. CHANGIMN SANGO Leigcz, CC BY-SA 4.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HK_Quarry_Bay_%E5%A4%AA%E5%8F%A4%E5%9F%8E%E4%B8%AD%E5%BF%83_CityPlaza_mall_shop_%E5%84%AA%E8%A1%A3%E5%BA%AB_UNIQLO_clothing_store_July_2021_SS2_03.jpg).*
 
-**The cost of failure sets the price of credibility.** Socks can be returned, can be checked on arrival, and do little harm if they are bad, so buying cheap goods of low credibility is rational. Appliances, food, children’s products, medicines and anything that needs on-site installation are different. Failure costs more there, or checking is hard, and the premium is worth paying. This follows the grid in §5: buy low credibility where a mistake can be undone and is easy to spot, and pay for credibility where it can’t be undone.
+**The cost of failure sets the price of credibility.** Socks can be returned, can be checked on arrival, and do little harm if they are bad, so buying cheap goods of low credibility is rational. Appliances, food, children’s products, medicines and anything that needs on-site installation are different. Failure costs more there, or checking is hard, and the premium is worth paying. This follows the grid in §5: buy low credibility where a mistake is reversible and easy to spot, and pay for credibility where it is irreversible.
 
 **“Buying on Pinduoduo in China is usually fine” is a judgement about one region.** It assumes that returns, refunds and platform rules can repair a failure. Those institutions differ from place to place. §9.1 sets them out side by side (Table A1), as description and without ranking them.
 

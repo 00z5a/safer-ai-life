@@ -1,6 +1,6 @@
-# How to improve real life experience with more secure AI: companion files
+# The Art of Progress and Prudence: How to improve real life experience with more secure AI — companion files
 
-This repository goes with the article "How to improve real life experience with more secure AI". It holds the article, the scripts that draw its diagrams, and a cleaned set of the working rules that the article describes.
+This repository goes with the article "The Art of Progress and Prudence: How to improve real life experience with more secure AI". It holds the article, the scripts that draw its diagrams, and a cleaned set of the working rules that the article describes.
 
 The rules come from one person's setup. They are templates, not a product.
 
@@ -64,7 +64,7 @@ This is a public repository. The original files were private working notes. Ever
 
 ## 中文说明
 
-本仓库是文章《How to improve real life experience with more secure AI》的配套材料。
+本仓库是文章《进步与审慎的艺术：如何用更安全的 AI 改善真实生活体验》的配套材料。
 
 - `article/`：文章的英文版和中文版，以及配图。
 - `figures/`：画图的脚本。

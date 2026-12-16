@@ -1,4 +1,4 @@
-# How to improve real life experience with more secure AI
+# The Art of Progress and Prudence: How to improve real life experience with more secure AI
 
 ## §0 Preface
 

@@ -68,6 +68,17 @@ Every claim about safety in this essay is a claim about relative safety. The rea
 ![Control room of a nuclear power plant](figs/n05-nuclear-power-plant-control.webp)
 *A control room is built around states that engineers specified in advance. Kozloduy, Unit 5. Yovko Lambrev, CC BY 3.0, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kozloduy_Nuclear_Power_Plant_-_Control_Room_of_Unit_5.jpg).*
 
+**The other difference is how fast the price falls.** Aviation and nuclear safety were bought with slow, expensive infrastructure, and that infrastructure gets cheaper by a few percent a year or not at all. Inference at a given level of capability has fallen faster than any infrastructure on record. a16z looked for the cheapest model that scores 42 on MMLU: [$60 per million tokens at GPT-3’s launch in November 2021, $0.06 three years later](https://a16z.com/llmflation-llm-inference-cost/), a thousand-fold drop. Epoch AI finds that the price of reaching a fixed benchmark level [falls between 9 and 900 times a year](https://epoch.ai/data-insights/llm-inference-price-trends), depending on the benchmark. At 16 times a year, five years make a million-fold. The stretches measured so far are shorter than that (figures checked 2026-12-17).
+
+| What gets cheaper | Span | Change | Per year |
+| --- | --- | --- | --- |
+| LLM inference, GPT-3-level quality | 2021–2024 | $60 → $0.06 per million tokens ([a16z](https://a16z.com/llmflation-llm-inference-cost/)) | about 10× cheaper |
+| LLM inference, GPT-3.5-level quality | Nov 2022–Oct 2024 | 280× cheaper ([Stanford AI Index 2025](https://hai.stanford.edu/ai-index/2025-ai-index-report)) | about 19× cheaper |
+| Solar modules | 1976–2025 | $99.6 → $0.12 per watt, in 2025 dollars ([Our World in Data](https://ourworldindata.org/grapher/solar-pv-prices)) | about 13% cheaper |
+| A new US nuclear plant, Vogtle units 3 and 4 | to 2023 | Seven years late and $17 billion over budget ([AP, via Fortune](https://fortune.com/2023/05/25/georgia-power-nuclear-power-revival-arrives-7-years-late-17-billion-over-budget/)) | cost rose |
+
+**The essay stands partly on this falling price, with two limits.** Redundancy and verification are paid for in the same tokens. When the price falls this fast, a second model, a deterministic check or a log of every action comes within reach of ordinary people (§6). The first limit is that the table shows the price of a given capability. The best model on sale fell only by half to three quarters (§6.3). The second is that Epoch notes the fastest drops in its range came in the past year, so it is unclear that they will persist.
+
 So I use “safe” in a narrow sense. A system is safe when its downside is bounded, its failures are recoverable and its actions are traceable. “No risk” isn’t on the list, because no one can deliver it. No single benchmark can be the final judge either. Treating one that way is a kind of idolatry: it gives something we made an authority it can’t have. Benchmarks are like the epicycles that once “saved the phenomena”. They are useful as long as we remember that they aren’t the thing itself.
 
 ![The apparent motion of the Sun, Mercury and Venus seen from the Earth, from the Encyclopaedia Britannica of 1771](figs/n06-cassini-planetary-loops-epicycles.webp)

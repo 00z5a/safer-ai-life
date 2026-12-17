@@ -68,6 +68,17 @@
 ![核电站主控制室](figs/n05-nuclear-power-plant-control.webp)
 *控制室是围绕工程师事先规定好的状态建造的。科兹洛杜伊核电站 5 号机组。Yovko Lambrev，CC BY 3.0，来自[维基共享资源](https://commons.wikimedia.org/wiki/File:Kozloduy_Nuclear_Power_Plant_-_Control_Room_of_Unit_5.jpg)。*
 
+**另一个不同在于价格下降的速度。** 航空和核电的安全是靠缓慢而昂贵的基础设施买来的，这类设施每年只便宜几个百分点，有的还越建越贵。给定能力水平的推理价格，降得比有记录的任何基础设施都快。a16z 查过在 MMLU 上得分达到 42 的最便宜的模型：[2021 年 11 月 GPT-3 刚上线时每百万 token 60 美元，三年后是 0.06 美元](https://a16z.com/llmflation-llm-inference-cost/)，降了一千倍。Epoch AI 的结果是，达到某个固定基准水平的价格，[每年降 9 到 900 倍](https://epoch.ai/data-insights/llm-inference-price-trends)，取决于选哪个基准。按每年 16 倍算，五年就是一百万倍。目前实测过的区间比这短（数字查证于 2026-12-17）。
+
+| 什么在变便宜 | 区间 | 变化 | 每年 |
+| --- | --- | --- | --- |
+| 大模型推理，GPT-3 水平 | 2021–2024 | 每百万 token 60 美元 → 0.06 美元（[a16z](https://a16z.com/llmflation-llm-inference-cost/)） | 约便宜 10 倍 |
+| 大模型推理，GPT-3.5 水平 | 2022 年 11 月–2024 年 10 月 | 便宜 280 倍（[斯坦福 AI Index 2025](https://hai.stanford.edu/ai-index/2025-ai-index-report)） | 约便宜 19 倍 |
+| 太阳能组件 | 1976–2025 | 每瓦 99.6 美元 → 0.12 美元，按 2025 年美元（[Our World in Data](https://ourworldindata.org/grapher/solar-pv-prices)） | 约便宜 13% |
+| 美国新建核电站，Vogtle 3、4 号机组 | 到 2023 年 | 晚了七年，超支 170 亿美元（[美联社，经《财富》转载](https://fortune.com/2023/05/25/georgia-power-nuclear-power-revival-arrives-7-years-late-17-billion-over-budget/)） | 成本上升 |
+
+**本文有一部分立足于这个下降的价格，同时有两处限制。** 冗余和核验用的是同样的 token。价格降得这么快，第二个模型、一条确定性的检查、一份记录每个动作的日志，普通人就负担得起（§6）。第一处限制是，表里是“给定能力”的价格，在售最强模型只降了一半到四分之三（§6.3）。第二处是，Epoch 指出区间里降得最快的是最近一年，不一定会持续。
+
 所以我在较窄的意义上使用“安全”：下行有界，失败可恢复，动作可追溯。“没有风险”不在其中，因为没人交付得了。任何单一的基准测试也当不了最终裁判。那样对待它是一种偶像崇拜：把它不可能拥有的权威，交给了我们自己造的东西。基准测试就像当年用来“拯救现象”的本轮，只要记得它不是事物本身，就仍然有用。
 
 ![从地球看到的太阳、水星和金星的视运动，1771 年版《不列颠百科全书》](figs/n06-cassini-planetary-loops-epicycles.webp)
